@@ -7,6 +7,7 @@ import {
   productRangeHighlights,
 } from "../data/products";
 import { companyContact } from "../data/navLinks";
+import { buildWhatsAppUrl } from "../utils/whatsappMessage";
 
 const Home_Products = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -36,9 +37,12 @@ const Home_Products = () => {
   };
 
   const whatsappUrl = selectedProduct
-    ? `https://wa.me/91${companyContact.phonePrimary}?text=${encodeURIComponent(
-        `Namaste Royal Cine Chairs, mujhe model ${selectedProduct.code} (${selectedProduct.name}) ka quote chahiye. Approx Qty: ${quantity || "N/A"}, Project/Hall: ${hallName || "N/A"}.`
-      )}`
+    ? buildWhatsAppUrl({
+        productCode: selectedProduct.code,
+        productName: selectedProduct.name,
+        quantity,
+        city: hallName,
+      })
     : "#";
 
   return (

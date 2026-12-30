@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { X, Send, MessageSquare } from "lucide-react";
-import { companyContact } from "../data/navLinks";
+import { buildWhatsAppUrl } from "../utils/whatsappMessage";
 
 const WhatsappForm = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState({
@@ -19,26 +19,13 @@ const WhatsappForm = ({ isOpen, onClose }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const cleanPhone = String(companyContact.phonePrimary || "9911233912").replace(
-      /\D/g,
-      ""
-    );
 
-    const message = [
-      "🎬 *Royal Cine Chairs — Quick Quote Inquiry*",
-      "_Comfort • Durability • Modern Seating Solutions_",
-      "",
-      `*Name:* ${formData.name}`,
-      `*Mobile No.:* ${formData.phone}`,
-      `*State:* ${formData.state}`,
-      `*Country:* ${formData.country}`,
-      "",
-      "Namaste! Mujhe Cinema / Auditorium Chairs & Steel Fabrication ke baare mein quote chahiye.",
-    ].join("\n");
-
-    const whatsappUrl = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(
-      message
-    )}`;
+    const whatsappUrl = buildWhatsAppUrl({
+      name: formData.name,
+      phone: formData.phone,
+      state: formData.state,
+      country: formData.country,
+    });
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     setFormData({ name: "", phone: "", state: "", country: "India" });

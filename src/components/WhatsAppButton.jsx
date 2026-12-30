@@ -1,18 +1,12 @@
 import { MessageCircle } from "lucide-react";
-import { companyContact } from "../data/navLinks";
+import { buildWhatsAppUrl } from "../utils/whatsappMessage";
 
 const WhatsAppButton = ({
-  message = "Namaste Royal Cine Chairs, mujhe cinema/auditorium seating aur steel fabrication ke baare mein jaankari chahiye.",
+  message = "Cinema / Auditorium Seating & Steel Fabrication",
   label = "Chat on WhatsApp",
   className = "",
 }) => {
-  const cleanPhone = String(companyContact.phonePrimary || "9911233912").replace(
-    /\D/g,
-    ""
-  );
-  const whatsappUrl = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(
-    message
-  )}`;
+  const whatsappUrl = buildWhatsAppUrl({ requirement: message });
 
   return (
     <a
