@@ -1,0 +1,88 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ChevronRight, Award, MapPin, ShieldCheck } from "lucide-react";
+
+const ABOUT_BANNER_IMAGE = "/hero.png";
+const ABOUT_BANNER_FALLBACK =
+  "https://placehold.co/1600x520/04122b/d4a64a?text=Royal+Cine+Chairs+%7C+About+Us";
+
+const highlights = [
+  { icon: Award, text: "ISO 9001:2008 Certified" },
+  { icon: MapPin, text: "India & Nepal Presence" },
+  { icon: ShieldCheck, text: "In-House Manufacturing" },
+];
+
+const Hero_About = () => {
+  const [imgBroken, setImgBroken] = useState(false);
+
+  return (
+    <section
+      className="relative min-h-[280px] sm:min-h-[320px] lg:min-h-[360px] flex items-center overflow-hidden border-b-2 border-brand-gold/60 transition-colors duration-300"
+      style={{ color: "var(--site-text)" }}
+    >
+      {/* Slim Background Banner */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={imgBroken ? ABOUT_BANNER_FALLBACK : ABOUT_BANNER_IMAGE}
+          alt="Royal Cine Chairs About Us Banner"
+          onError={() => setImgBroken(true)}
+          className="w-full h-full object-cover object-center scale-105"
+        />
+
+        {/* Theme-aware Gradient Overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, color-mix(in srgb, var(--site-bg) 94%, transparent) 0%, color-mix(in srgb, var(--site-bg) 76%, transparent) 55%, color-mix(in srgb, var(--site-bg) 45%, transparent) 100%)",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
+      </div>
+
+      {/* Foreground Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <div className="space-y-5">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-gold"
+          >
+            <Link to="/" className="hover:underline">
+              Home
+            </Link>
+            <ChevronRight size={14} className="opacity-70" />
+            <span className="opacity-90">About Us</span>
+          </nav>
+
+          {/* Heading */}
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            About <span className="text-brand-red">Us</span>
+          </h1>
+
+          {/* Compact Highlight Pills directly below heading */}
+          <div className="flex flex-wrap gap-2.5 pt-1">
+            {highlights.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.text}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-brand-gold/50 text-xs sm:text-sm font-semibold backdrop-blur-sm transition-colors hover:border-brand-gold"
+                  style={{
+                    backgroundColor:
+                      "color-mix(in srgb, var(--site-surface) 82%, transparent)",
+                  }}
+                >
+                  <Icon size={16} className="text-brand-gold shrink-0" />
+                  <span>{item.text}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero_About;

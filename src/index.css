@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* === ROYAL CINE CHAIRS PDF BRAND COLORS === */
+  /* Primary Dark Navy (Logo & Header Background) */
+  --color-brand-navy: #04122b;
+  --color-brand-navy-light: #0a1f44;
+
+  /* Primary Red (Chairs Text, Badges, CTA Buttons) */
+  --color-brand-red: #c81018;
+  --color-brand-red-dark: #9e0b12;
+
+  /* Logo Accent Blue ('R' Icon) */
+  --color-brand-blue: #1e90d6;
+
+  /* Premium Gold (Borders, Dividers, Curves) */
+  --color-brand-gold: #d4a64a;
+  --color-brand-gold-light: #f0c96c;
+
+  /* Neutral Brand Colors */
+  --color-brand-cream: #fdf6e9;
+  --color-brand-surface: #ffffff;
+  --color-brand-text: #0f172a;
+  --color-brand-muted: #475569;
+
+  /* Image jaisa Italic Serif Font */
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+/* === DEFAULT THEME (Dark Royal) === */
+:root {
+  --site-bg: var(--color-brand-navy);
+  --site-surface: var(--color-brand-navy-light);
+  --site-text: #f8fafc;
+  --site-muted: #cbd5e1;
+  --nav-bg: var(--color-brand-navy);
+  --nav-text: #ffffff;
+  --nav-border: var(--color-brand-gold);
+}
+
+/* === LIGHT THEME (Toggle ke baad) === */
+:root[data-theme="light"] {
+  --site-bg: var(--color-brand-cream);
+  --site-surface: var(--color-brand-surface);
+  --site-text: var(--color-brand-text);
+  --site-muted: var(--color-brand-muted);
+  --nav-bg: #ffffff;
+  --nav-text: var(--color-brand-navy);
+  --nav-border: var(--color-brand-red);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--site-bg);
+  color: var(--site-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
