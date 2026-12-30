@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { heroSlides } from "../data/heroSlides";
 import { companyContact } from "../data/navLinks";
+import { buildWhatsAppUrl, getPrimaryPhone } from "../utils/whatsappMessage";
 
 const heroStats = [
   { icon: Award, label: "ISO 9001:2008", sub: "Certified Quality" },
@@ -29,13 +30,10 @@ const Hero = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [brokenIds, setBrokenIds] = useState({});
 
-  const cleanPhone = String(companyContact.phonePrimary || "9911233912").replace(
-    /\D/g,
-    ""
-  );
-  const whatsappUrl = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(
-    "Namaste Royal Cine Chairs, mujhe cinema/auditorium seating aur steel fabrication ke baare mein jaankari chahiye."
-  )}`;
+  const cleanPhone = getPrimaryPhone() || String(companyContact.phonePrimary || "9911233912").replace(/\D/g, "");
+  const whatsappUrl = buildWhatsAppUrl({
+    requirement: "Cinema / Auditorium Seating & Steel Fabrication",
+  });
 
   useEffect(() => {
     if (slides.length <= 1 || isPaused) return;
